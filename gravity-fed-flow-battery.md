@@ -96,7 +96,7 @@ This is the primary framing. The unit installs like a water heater — a tradesp
 
 - **Membranes:** swap every N months on schedule (cost: cents to dollars per swap)
 - **Electrolyte:** top off occasionally, does not degrade
-- **Electrodes:** replace on a longer cycle as iron builds up (moderate cost, infrequent)
+- **Electrodes:** likely don't need to be replaced, as the iron buildup can be dissolved fully.
 - **Electronics/inverter:** standard residential storage lifetime
 
 No lithium. No thermal runaway risk. No toxic or exotic materials. The electrolyte is iron dissolved in acid — handled safely at the same level of precaution as a car battery, and less hazardous than many household chemicals.
