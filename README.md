@@ -13,7 +13,7 @@ I'm not going to build most of these. Sitting on an idea you won't act on is wor
 | Idea | Domain | State |
 |---|---|---|
 | [All-Iron Flow Battery as a Domestic Appliance](iron-flow-battery-appliance.md) | Electrochemistry, energy storage | Established chemistry, speculative packaging |
-| [Microplastic Capture in a Suspended Yield-Stress Gel](microplastic-capture-yield-stress-gel.md) | Rheology, water treatment | Mechanism is sound, scale is the problem |
+| [Microplastic Capture: Flocculant Delivery into a Yield-Stress Gel](microplastic-capture-yield-stress-gel.md) | Rheology, water treatment | Capture physics sound, contactor unproven |
 | [Two-Stage Latent Image Volumetric 3D Printing](volumetric-latent-image-printing.md) | Photochemistry, additive manufacturing | Plausible, gated on resin chemistry |
 
 ## How to read these
