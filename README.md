@@ -20,6 +20,8 @@ I'm not going to build most of these. Sitting on an idea you won't act on is wor
 
 ## How to read these
 
+Documents that name a specific measurement open with a **The Questions** table: what to measure, why it decides the outcome, and roughly what it costs. Everything after that table is justification for anyone who doubts the question is worth asking. If you have the equipment, the table is the whole document.
+
 Each document carries a status and confidence line at the top. Take them seriously: they're the difference between "known result, packaged differently" and "I have not checked this."
 
 Where I could compute something, the numbers are in the document. They're order-of-magnitude estimates meant to tell you quickly whether an idea is worth an afternoon, not design values. Where an approach that looks obvious doesn't work, the document says so and shows why, because that's usually the part worth having.

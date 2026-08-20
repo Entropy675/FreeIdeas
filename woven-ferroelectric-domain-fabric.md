@@ -6,6 +6,21 @@
 
 ---
 
+## The Questions
+
+Everything below is justification. If you have a KTN:Li sample and a confocal rig, these are the four things worth measuring, in order. Each is answerable on equipment that already exists.
+
+| # | Question | Why it decides everything | Cost |
+|---|---|---|---|
+| 1 | **Does a laser cut terminate where the beam stops, or unzip along the thread?** | Sets the minimum cuttable segment *s*. Capacity is *WH*/(*p·s*), so this moves storage density across four orders of magnitude and decides whether tighter optics buy anything at all. | Shrink the scan region below one lattice period and image where the cut ends. An afternoon. |
+| 2 | **What is the minimum write fluence, and is it fluence- or intensity-limited?** | The demonstrated exposure sits ~10¹³ above the thermodynamic floor, and the floor is 10⁴ *below* NAND. Also decides whether many sites can be written in parallel at reduced power. | Walk intensity and dwell down in decade steps until disentangling stops. An afternoon. |
+| 3 | **What is the Arrhenius barrier for the woven state?** | Six hours of aging is the only retention data in existence. Every storage or key claim here rests on it. | Stepped hold temperatures, periodic imaging, a few weeks. |
+| 4 | **Can *T*_C be moved above room temperature without losing the striations?** | An 11–17 °C window means the device is a refrigerator. *T*_C is compositionally tunable, but the striations that seed the fabric are what a composition change would perturb. | A growth run. Weeks to months. |
+
+A fifth, lower priority: does a sub-threshold bias field applied during exposure select which diagonal survives? It would buy a second bit per site. It does not decide whether the device works.
+
+---
+
 ## The Substrate
 
 Xin et al., *Spontaneous formation and optical manipulation of a woven domain fabric in a ferroelectric crystal*, **Light: Science & Applications 15, 315 (2026)**, [10.1038/s41377-026-02374-7](https://doi.org/10.1038/s41377-026-02374-7), open access.

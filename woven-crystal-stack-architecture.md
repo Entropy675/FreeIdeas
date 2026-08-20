@@ -6,6 +6,19 @@
 
 ---
 
+## The Questions
+
+Everything below is justification. The material-level questions are in [woven-ferroelectric-domain-fabric.md](woven-ferroelectric-domain-fabric.md) and should be answered first; these are the ones that only appear once you try to build a machine.
+
+| # | Question | Why it decides everything | Cost |
+|---|---|---|---|
+| 1 | **Is there an intensity threshold below which illumination does nothing?** | The medium is cumulative, so writing a deep layer deposits charge in every layer above it. A threshold means a bonded stack can be focus-stacked like Blu-ray; no threshold forces a head between every sub-stack, a 3× density penalty, and makes every *read* cost budget too. | Same experiment as material question 2. |
+| 2 | **Is two-photon disentangling reachable at ~1030 nm?** | The whole interleaved-head architecture depends on a depth-confined write. 1040 nm at SHG powers is known not to disentangle, which is exactly the transparent-on-the-way-in condition two-photon needs. | Raise peak power well above SHG conditions at fixed average power; look for disentangling. Days. |
+| 3 | **How fine can the striation period be driven?** | Sets the lattice pitch, which sets areal density. Optics already reach ~130 nm with a solid immersion lens; the material stops at ~1 µm. Bounded below by solute transport in the diffusion boundary layer, not by anything optical. | Growth runs at varied rotation rate and modulation. |
+| 4 | **Written-state retention versus woven-state retention.** | Unwoven is the lower-energy state, so written bits may outlive blank media — inverted from every other storage medium, and it would let error correction assume a one-directional channel. | Falls out of the material's Arrhenius series if written regions are tracked separately. |
+
+---
+
 ## Scope
 
 The material document establishes: the writable unit is a thread segment, erase is a whole-crystal thermal cycle, the medium is cumulative rather than threshold, and the identity channel is stronger than the storage channel. This document takes those as given and asks what hardware follows.
