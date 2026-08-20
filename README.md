@@ -15,7 +15,8 @@ I'm not going to build most of these. Sitting on an idea you won't act on is wor
 | [All-Iron Flow Battery as a Domestic Appliance](iron-flow-battery-appliance.md) | Electrochemistry, energy storage | Established chemistry, speculative packaging |
 | [Microplastic Capture: Flocculant Delivery into a Yield-Stress Gel](microplastic-capture-yield-stress-gel.md) | Rheology, water treatment | Capture physics sound, contactor unproven |
 | [Two-Stage Latent Image Volumetric 3D Printing](volumetric-latent-image-printing.md) | Photochemistry, additive manufacturing | Plausible, gated on resin chemistry |
-| [Woven Ferroelectric Domain Fabric as a Storage Substrate](woven-ferroelectric-domain-fabric.md) | Ferroelectrics, hardware security | Substrate real, WORM plausible, gated on retention |
+| [Woven Ferroelectric Domain Fabric as a Storage Substrate](woven-ferroelectric-domain-fabric.md) | Ferroelectrics, hardware security | Substrate real, WORM plausible, gated on segment length |
+| [Stacked Wafer Architecture for a Woven-Domain Crystal Drive](woven-crystal-stack-architecture.md) | Optical storage, systems | Companion to the above; density loses, security wins |
 
 ## How to read these
 
