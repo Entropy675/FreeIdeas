@@ -2,7 +2,7 @@
 
 **License:** CC0 1.0 Universal (public domain dedication)
 **Status:** Conceptual. Companion to [woven-ferroelectric-domain-fabric.md](woven-ferroelectric-domain-fabric.md), which covers the material. This document covers the machine built around it.
-**Confidence:** The stack geometry is forced by the material and I am confident in it. The head placement is a real three-way trade with a clear answer. Two-photon writing is the load-bearing proposal and it is well-precedented but untested here. **Volumetric density never beats Blu-ray, at any point in this design** — that is worked out below and it should change what the machine is built for.
+**Confidence:** The stack geometry is forced by the material and I am confident in it. The head placement is a real three-way trade with a clear answer. Two-photon writing is the load-bearing proposal and it is well-precedented but untested here. Volumetric density is well behind tape today and the gap is worked out below — but the limit is a crystal-growth parameter nobody has tried to minimise, not a physical wall, which is a materially different situation from where optical storage stalled. Durability is entirely unmeasured and is the question that decides whether any of this is an archival medium at all.
 
 ---
 
@@ -141,25 +141,75 @@ It also suggests the right overall shape. Expensive drive, cheap passive medium,
 
 ## Density Reckoning
 
-Worth stating flatly, because the stack invites the assumption that volume solves it.
+Where this sits, against the right competitors:
 
-The best case in the table above is 5 GB/cm³, and that requires an intensity threshold to exist so a bonded stack can be focus-stacked. The recommended sub-stack comb gives 1.7 GB/cm³. BDXL is 7.4 GB/cm³ today, in a consumer product, and the comparison flatters this design because it assumes 1 µm pitch and clean short cuts, both unmeasured.
+| Medium | Volumetric density | Note |
+|---|---|---|
+| CD, 1982 | 0.05 GB/cm³ | 650 MB in a 120 × 1.2 mm disc |
+| This design, sub-stack comb | **1.7 GB/cm³** | assumes 1 µm pitch, clean short cuts |
+| This design, bonded stack | **5.0 GB/cm³** | requires an intensity threshold to exist |
+| Blu-ray BDXL | 7.4 GB/cm³ | 100 GB, same disc geometry |
+| LTO-9 tape, in cartridge | 78 GB/cm³ | 18 TB in ~231 cm³ |
+| LTO-9 tape, media only | ~245 GB/cm³ | 1035 m × 12.65 mm × 5.6 µm |
 
-The root cause is areal, not volumetric. CD track pitch was 1.6 µm in 1982 and Blu-ray is 320 nm. This medium is 10 µm demonstrated and ~1 µm at the striation floor — **roughly six times coarser than a 1982 compact disc, and at absolute best it ties one.** Stacking cannot fix a pitch deficit; it can only multiply whatever the layer holds.
+Tape is the archival competitor, not Blu-ray, and tape is roughly fifty times denser. Both figures for this design assume 1 µm pitch and clean short cuts, neither measured.
 
-**This design will never win on density and should stop trying.** Everything in it should be optimised for the properties that have no substitute: an unclonable identity per wafer, regenerable by thermal cycle, that is destroyed by exactly the probes an attacker would use to extract it. A secure archival vault whose medium authenticates itself and self-destructs under attack is a device with no competitor. A slightly worse Blu-ray is not.
+**The gap is real and its cause is not what it looks like.** Optical storage stalled at Blu-ray because it hit a diffraction wall: 405 nm at NA 0.85 is the end of the road and no amount of engineering moves it. This medium is not optically limited. A solid immersion lens reaches ~130 nm spots, per the section above, while the lattice pitch floor is ~1 µm — so the binding constraint is the **striation period**, a crystal-growth parameter that one laboratory has tuned across 0.5 to 10 µm by adjusting rotation rate and periodically blowing air into the growth chamber. Nobody has ever tried to minimise it.
+
+Every order of magnitude off the striation period is two orders on areal density and two on the table above. That is a manufacturing question with an unknown answer, not a wall.
+
+A floor does exist and it is worth naming. Striations arise from solute segregation across the diffusion boundary layer during pulling, so their spacing is bounded below by transport physics rather than by optics. 0.5 µm is already good. Whether 100 nm is reachable is the single number that decides whether this medium is ever density-competitive, and it does not appear to have been asked.
+
+Two asymmetries favour the crystal and are easy to miss:
+
+- **Tape's advantage is largely thinness.** LTO-9 tape is 5.6 µm thick against 25 µm wafers here — and 24 µm is simply the thinnest sample the paper happened to test, not a measured floor. Thinner wafers scale this design linearly.
+- **There is no chemistry to fail.** Archival media overwhelmingly dies of chemistry: binder hydrolysis in tape, dye degradation in recordable optical, oxide delamination. A single-crystal oxide has none of these. That is a claim about failure *modes*, not about lifetime, and the durability section below is where the actual lifetime question lives.
+
+**What follows for the design.** Density is not where this competes today and betting the architecture on it would be a mistake. But the properties with no substitute at any density — an unclonable identity per wafer, regenerable by thermal cycle, destroyed by exactly the probes an attacker would use to extract it — are available immediately and gated on none of the unknowns above. Build for those first. If the striation floor turns out to be low, density arrives later as a bonus rather than a prerequisite.
+
+---
+
+## Durability and Duration of Bit Storage
+
+**This is the question that decides whether any of the above describes an archival medium or a laboratory demonstration, and it is completely unmeasured.** The paper reports aging for six hours at fixed temperature. Nothing else. Every retention claim anywhere in these two documents rests on that one number, which is not a number.
+
+It is not a single question. At the system level there are five independent decay channels, and a medium has to survive all of them:
+
+**1. Thermodynamic retention of the woven state.** The fabric is a *higher* free-energy local minimum, held up by topology and paying an electrostatic cost for the charged domain walls locked into it. It is metastable by construction, sitting 2 to 8 K below a phase transition in a relaxor-like system that shows glassy dielectric dispersion. The relevant measurement is an Arrhenius barrier: hold samples at several temperatures within and near the window, measure the decay rate of the *L*_K distribution, and extrapolate. Days of work, and it converts "six hours" into a lifetime with error bars. Until someone does this the honest position is that retention is unknown to within many orders of magnitude.
+
+**2. Retention of the written state.** Separate question, and possibly the easier one. The unwoven state is the lower-energy configuration, so a written bit is thermodynamically downhill and should be the stable half of the pair. If true, this medium has the unusual property that **written data outlives blank media** — the opposite of most storage, and directly useful, since it means an archive degrades toward zeros in a known direction rather than toward noise. Worth confirming, because it would let error correction assume a one-directional error channel, which is far cheaper than a symmetric one.
+
+**3. Read disturb.** The medium is cumulative, not threshold. Every read deposits some space charge, and there is no established floor below which a read is free. Over thousands of reads this integrates. The mitigating hope is dark decay competing with build-up (open problem 3 in the material document), which if real gives an effective threshold and makes reads genuinely free. If not real, this medium has a **read budget**, and the number of times an archive can be read before it erases itself is a specification that has to appear on the datasheet. No mainstream archival medium has this property and no existing tooling expects it.
+
+**4. Format cycle endurance.** How many passes through *T*_C before the striation structure, the trap population, or the crystal itself degrades. Thermal cycling drives ferroelastic domain motion and this is a hard crystal with 90° walls, so microcracking over many cycles is a plausible failure mode. Bounds how often identity can be rotated, which matters because rotation is the feature.
+
+**5. Mechanical and interface aging in the stack.** Bonded thin wafers, adhesive layers, index-matching materials, and heads with sub-micron positioning tolerance, all cycled through 8+ K on every format. The crystal may well outlive the assembly around it, which would be an ironic way to lose the no-failure-chemistry advantage claimed in the density section — the oxide has no chemistry to fail, but the glue does.
+
+### What to measure, and what would be disqualifying
+
+The cheapest useful experiment is a temperature-stepped retention series on the *L*_K distribution: several samples, several hold temperatures spanning the 6 K window and a few K outside it, imaged periodically over weeks. That yields the Arrhenius barrier, which yields room-temperature-equivalent lifetime, which is the number every claim here needs.
+
+Thresholds worth setting in advance, so the result is interpreted honestly rather than rationalised:
+
+- **Under ~1 year extrapolated:** not an archival medium. The identity applications survive, since a key that must be rotated annually is acceptable and rotation is a supported operation, but "storage" should be dropped from the description.
+- **1 to 30 years:** competitive with tape, which is generally rated around 30 years and in practice is migrated well before that.
+- **Over 100 years:** the interesting regime, and the one where the absence of failure chemistry would actually pay off against M-DISC's century claim.
+
+Note the asymmetry in what a bad answer costs. Poor retention kills the storage case entirely and barely touches the identity case, which is one more reason the architecture should be built around identity first. A root of trust that must re-key every six months is unusual but coherent. An archive that erases itself in six months is not an archive.
 
 ---
 
 ## Open Problems
 
-1. **Does an intensity threshold exist?** Decides between the bonded stack and the comb, and it is a factor of three in density. Material document, open problem 3.
-2. **Is two-photon disentangling reachable?** The whole comb architecture depends on it. Test: raise peak power at 1030 nm well above the paper's SHG conditions while holding average power constant, and look for disentangling.
-3. **Bonding thin wafers without destroying the fabric.** The weave is sensitive to strain and to anything that perturbs the striation-templated *T*_C(*x*) profile. Adhesive layers add index mismatch on every optical path.
-4. **Minimum viable lateral die size,** which caps dicing as a mitigation for unzipping cuts.
-5. **Superimposed growth modulation** for engineered pinning, per the section above. Does a second harmonic pin cuts, or does it prevent the fabric forming at all?
-6. **Wafer-scale growth.** Everything here assumes 1 cm² wafers; the published sample is 3.4 × 2.1 mm. Top-seeded solution growth at that scale is unaddressed and may simply not be available.
-7. **Head positioning tolerance** across a thermally cycled stack, given that formatting moves the whole assembly through 8+ K.
+1. **Durability and duration of bit storage.** Five separate decay channels, six hours of data, no Arrhenius barrier. See the section above. Nothing else in this list matters if this one comes back badly, and the cheapest version of the experiment is a few weeks of periodic imaging at stepped hold temperatures.
+2. **Does an intensity threshold exist?** Decides between the bonded stack and the comb — a factor of three in density — and separately decides whether reads are free or come out of a budget. Material document, open problem 3.
+3. **Is two-photon disentangling reachable?** The whole comb architecture depends on it. Test: raise peak power at 1030 nm well above the paper's SHG conditions while holding average power constant, and look for disentangling.
+4. **Bonding thin wafers without destroying the fabric.** The weave is sensitive to strain and to anything that perturbs the striation-templated *T*_C(*x*) profile. Adhesive layers add index mismatch on every optical path.
+5. **Minimum viable lateral die size,** which caps dicing as a mitigation for unzipping cuts.
+6. **Superimposed growth modulation** for engineered pinning, per the section above. Does a second harmonic pin cuts, or does it prevent the fabric forming at all?
+7. **Wafer-scale growth.** Everything here assumes 1 cm² wafers; the published sample is 3.4 × 2.1 mm. Top-seeded solution growth at that scale is unaddressed and may simply not be available.
+8. **Head positioning tolerance** across a thermally cycled stack, given that formatting moves the whole assembly through 8+ K.
+9. **Striation period floor.** How fine solute-segregation striations can be driven before the diffusion boundary layer sets a limit. Decides whether density is ever competitive, per the density section.
 
 ---
 
